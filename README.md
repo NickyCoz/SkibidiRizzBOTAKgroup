@@ -6,7 +6,7 @@
 
 **Team:** B.O.T.A.K Group
 
-**Version:** Stage 3 Markdown review snapshot
+**Version:** Stage 3 final Markdown submission
 
 **Last updated:** November 27, 2026
 
@@ -19,6 +19,8 @@ This project aims to develop a structured learning resource for a complete begin
 Open the [Module Outline](Content/Markdown/Module%20Outline.md) and follow the lessons in order through Algorithms, Data Structures, and Connectionist AI. If variables, conditionals, loops, or functions are new to you, start with the [Python primer](Content/Markdown/1_Algorithm/00%20introduction%20to%20python%20programming.md).
 
 Read the lessons on GitHub or in a Markdown viewer. For a local copy, keep the `Content/` and `Assets/` folders together so the images display.
+
+**Known limitations.** Some Connectionist AI code examples require additional Python packages. Animated diagrams need a viewer that supports SVG animation.
 
 ## Useful URLs
 | Document                | Link                                                                                             |

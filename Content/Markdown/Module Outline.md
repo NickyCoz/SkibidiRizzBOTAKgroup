@@ -36,7 +36,7 @@ Our project will cover three interconnected areas: **algorithms, data structures
 * [Introduction to Connectionist AI](3_Connectionist-AI/01%20introduction%20to%20connectionist%20ai.md)
 * [Basic concept, terminology and architectures of Neural Networks](3_Connectionist-AI/02%20neural%20network%20concepts%20terminology%20architectures.md)
 * [Application of Neural Networks](3_Connectionist-AI/03%20applications%20of%20neural%20networks.md)
-* [Deep learning and Activaction Functions](3_Connectionist-AI/04%20deep%20learning%20and%20activation%20functions.md)
+* [Deep Learning and Activation Functions](3_Connectionist-AI/04%20deep%20learning%20and%20activation%20functions.md)
 * [Demand Forecasting & Time-Series Forecasting](3_Connectionist-AI/05%20demand%20and%20time%20series%20forecasting.md)
 * [Probabilistic Forecasting](3_Connectionist-AI/06%20probabilistic%20forecasting.md)
 * [Online & Incremental Learning](3_Connectionist-AI/07%20online%20and%20incremental%20learning.md)
