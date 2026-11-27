@@ -6,13 +6,19 @@
 
 **Team:** B.O.T.A.K Group
 
-**Stage:** Stage 2 [Ongoing]
+**Version:** Stage 3 Markdown review snapshot
 
-**Last Updated:** 7-11-2026
+**Last updated:** November 27, 2026
 
 **Repository:** [SkibidiRizzBOTAKgroup](https://github.com/NickyCoz/SkibidiRizzBOTAKgroup)
 
 This project aims to develop a structured learning resource for a complete beginner. It is designed to help beginners understand the basics of algorithm, data structures, and connectionist AI through PPT Slides, Video tutorials and live mini lecture as an organized explanations.
+
+## Start here
+
+Open the [Module Outline](Content/Markdown/Module%20Outline.md) and follow the lessons in order through Algorithms, Data Structures, and Connectionist AI. If variables, conditionals, loops, or functions are new to you, start with the [Python primer](Content/Markdown/1_Algorithm/00%20introduction%20to%20python%20programming.md).
+
+Read the lessons on GitHub or in a Markdown viewer. For a local copy, keep the `Content/` and `Assets/` folders together so the images display.
 
 ## Useful URLs
 | Document                | Link                                                                                             |
@@ -23,7 +29,7 @@ This project aims to develop a structured learning resource for a complete begin
 
 ## Intended learners
 
-Our target learners are beginners studying Computer Science, and Artificial Intelligence who have a basic understanding of computers and introductory programming concepts. We assume that learners are familiar with fundamental programming ideas such as variables, conditional statements, loops, and functions but may have limited experience with algorithm analysis, data structures, and neural networks.
+Our target learners are beginners studying computer science and artificial intelligence. The Python primer introduces the programming concepts used in later lessons.
 
 The learning materials will introduce these concepts progressively, using clear explanations, practical examples, visual representations, and simple demonstrations. Advanced mathematical knowledge and prior experience with machine learning will not be required.
 
@@ -71,7 +77,7 @@ After completing these study guidelines, the learner is expected to understand h
 | Location | Contents |
 | --- | --- |
 | `Assets/` | Assets for learning materials |
-| `Content/` | Planned location for the module outline and shared learning content. |
+| [`Content/Markdown/`](Content/Markdown/) | Module outline and shared Markdown lessons |
 | `README.md` | Basic information for learners |
 | `CONTRIBUTING.md` | Contributing guidelines |
 

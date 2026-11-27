@@ -249,6 +249,7 @@ seen = 0                                  # samples seen so far
 
 def online_step(model, opt, loss_fn, x, y):
     global seen
+    replay = random.sample(buffer, min(31, len(buffer)))
     seen += 1
     # reservoir sampling: every sample seen so far has an equal chance of being kept
     if len(buffer) < BUF_SIZE:
@@ -258,8 +259,7 @@ def online_step(model, opt, loss_fn, x, y):
         if j < BUF_SIZE:
             buffer[j] = (x, y)
 
-    replay = random.sample(buffer, min(31, len(buffer)))  # samples replayed from the buffer
-    batch = replay + [(x, y)]                             # always include the new one
+    batch = replay + [(x, y)]  # Include the current observation once.
     xb = torch.stack([b[0] for b in batch])
     yb = torch.stack([b[1] for b in batch])
 

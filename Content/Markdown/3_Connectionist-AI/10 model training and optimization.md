@@ -24,6 +24,12 @@
 
 ---
 
+## Learning Objectives
+
+- Explain how loss, gradients, and optimisers update a model.
+- Use training and validation results to diagnose underfitting and overfitting.
+- Run a training loop and restore the weights with the lowest validation loss.
+
 ## 1. The Goal of Training
 
 Find parameters (weights and biases) that **minimise a loss function** on training data while **generalising** to new data. Training too well on the training set is not success. Performance on unseen data is.
@@ -291,8 +297,21 @@ Typical hyperparameters: learning rate, batch size, depth and width, dropout rat
 
 ## 11. A Complete Training Loop (PyTorch)
 
+Run this example with PyTorch in a working folder of your choice. It uses synthetic data and writes the best validation checkpoint to `best.pt` in that folder, replacing any file with that name.
+
 ```python
-import torch, torch.nn as nn
+import torch
+from torch import nn
+from torch.utils.data import DataLoader, TensorDataset
+
+torch.manual_seed(0)
+features = torch.randn(160, 10)
+targets = 2 * features[:, :1] + features[:, 1:2]
+
+train_loader = DataLoader(TensorDataset(features[:128], targets[:128]),
+                          batch_size=32, shuffle=True)
+val_loader = DataLoader(TensorDataset(features[128:], targets[128:]),
+                        batch_size=32)
 
 model = nn.Sequential(nn.Linear(10, 32), nn.ReLU(),
                       nn.Dropout(0.2), nn.Linear(32, 1))
@@ -327,6 +346,7 @@ for epoch in range(200):
             break
 
 model.load_state_dict(torch.load("best.pt"))
+print(f"Best validation MSE: {best_val:.3f}")
 ```
 
 ![Each batch clears old gradients, runs a forward pass, computes gradients, and updates parameters. After each epoch, validation decides whether to save a checkpoint or stop.](../../../Assets/Connectionist%20AI/Animated/train-loop.svg)

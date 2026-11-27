@@ -39,7 +39,7 @@ Our project will cover three interconnected areas: **algorithms, data structures
 * [Deep learning and Activaction Functions](3_Connectionist-AI/04%20deep%20learning%20and%20activation%20functions.md)
 * [Demand Forecasting & Time-Series Forecasting](3_Connectionist-AI/05%20demand%20and%20time%20series%20forecasting.md)
 * [Probabilistic Forecasting](3_Connectionist-AI/06%20probabilistic%20forecasting.md)
-* [Online & Incremental Learning](3_connectionist-AI/07%20online%20and%20incremental%20learning.md)
+* [Online & Incremental Learning](3_Connectionist-AI/07%20online%20and%20incremental%20learning.md)
 * [Recommendation Systems](3_Connectionist-AI/08%20recommendation%20systems.md) 
 * [Reinforcement Learning](3_Connectionist-AI/09%20reinforcement%20learning.md)
 * [Model Training & Optimization](3_Connectionist-AI/10%20model%20training%20and%20optimization.md)

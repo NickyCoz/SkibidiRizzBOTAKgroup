@@ -83,7 +83,7 @@ A > B > E > D > C > F > G
 ![DFS explores B and its children before the branch at C.](../../../Assets/Algorithms/Animated/dfs-traversal.svg)
 
 ## 3. Graph Searching
-[Graph Traversal](#graph-traversal) described visit orders without a target. A search adds a goal, such as finding vertex E.
+[Graph Traversal](#2-graph-traversal) described visit orders without a target. A search adds a goal, such as finding vertex E.
 
 Traversal can be used for searching by adding a target test. A target search can stop at a match; if no reachable vertex matches, it must report failure after exhausting the reachable vertices.
 
