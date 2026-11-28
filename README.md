@@ -75,7 +75,6 @@ After completing these study guidelines, the learner is expected to understand h
 | --- | --- |
 | [`Assets/`](Assets/) | Static and animated diagrams used by the lessons |
 | [`Content/Markdown/`](Content/Markdown/) | Module outline and lesson folders for Algorithms, Data Structures, and Connectionist AI |
-| [`Assignments/`](Assignments/) | Course instructions and rubrics for [Stage 3](Assignments/Stage3/) and [Stage 2](Assignments/Stage2/) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Repository workflow and naming guidelines |
 
 ## Companion Learning Materials
