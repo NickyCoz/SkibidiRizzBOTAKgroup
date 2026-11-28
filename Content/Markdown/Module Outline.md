@@ -33,6 +33,12 @@ Our project will cover three interconnected areas: **algorithms, data structures
 
 ### c. Connectionist Artificial Intelligence
 
+On your first pass, work through the chapters in order. Start with the worked examples and diagrams, and try the questions you can answer by hand. Come back to the code and more advanced formulas once you can explain the main ideas.
+
+* **Chapters 1–4:** Trace how a neuron turns inputs into an output, then follow one weight update. Explain how an activation function can change the output.
+* **Chapters 5–8:** Use examples to distinguish predicting a number, describing uncertainty, updating a model as data arrives, and ranking items for a user.
+* **Chapters 9–10:** Compare learning from rewards with learning from known answers. Check whether a model works on examples it did not train on.
+
 * [Introduction to Connectionist AI](3_Connectionist-AI/01%20introduction%20to%20connectionist%20ai.md)
 * [Basic concept, terminology and architectures of Neural Networks](3_Connectionist-AI/02%20neural%20network%20concepts%20terminology%20architectures.md)
 * [Application of Neural Networks](3_Connectionist-AI/03%20applications%20of%20neural%20networks.md)

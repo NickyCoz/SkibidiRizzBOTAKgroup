@@ -2,7 +2,6 @@
 
 **Level:** Beginner to Intermediate | **Reading time:** ~40 minutes
 
-## Learning Objectives
 ## Contents
 
 - [Learning Objectives](#learning-objectives)
@@ -19,6 +18,8 @@
 - [Key Takeaways](#key-takeaways)
 - [Practice Questions](#practice-questions)
 - [Answer Key](#answer-key)
+
+## Learning Objectives
 
 - Batch vs incremental vs online learning, and when each fits
 - How an online update works, with numbers
@@ -215,21 +216,34 @@ Also useful:
 ## 7. Code Examples
 
 ### 7.1 scikit-learn `partial_fit`
+
+Each mini-batch below contains a single numeric feature and binary class labels.
+
 ```python
 from sklearn.linear_model import SGDClassifier
-import numpy as np
 
-clf = SGDClassifier(loss="log_loss")
-classes = np.array([0, 1])            # must be declared on the first call
+batches = [
+    ([[0.0], [2.0]], [0, 1]),
+    ([[3.0], [0.1]], [1, 0]),
+]
+clf = SGDClassifier(loss="log_loss", random_state=0)
 
-for X_batch, y_batch in data_stream():            # your stream of mini-batches
-    clf.partial_fit(X_batch, y_batch, classes=classes)
+for X_batch, y_batch in batches:
+    clf.partial_fit(X_batch, y_batch, classes=[0, 1])
+print(clf.predict([[3.0]]))   # [1]
 ```
 
 ### 7.2 Prequential loop with `river` (a streaming ML library)
+
 ```python
 from river import linear_model, preprocessing, metrics
 
+stream = [
+    ({"value": 0.0}, False),
+    ({"value": 2.0}, True),
+    ({"value": 3.0}, True),
+    ({"value": 0.1}, False),
+]
 model = preprocessing.StandardScaler() | linear_model.LogisticRegression()
 metric = metrics.Accuracy()
 

@@ -42,6 +42,8 @@ Find parameters (weights and biases) that **minimise a loss function** on traini
 | **Validation** | Tune hyperparameters, choose when to stop, compare models | 10–20% |
 | **Test** | One final, honest estimate of performance | 10–20% |
 
+For example, with 100 independent labelled photos, you could train on 70, use 15 to choose between two models, and save the last 15 to evaluate the chosen model once. Using the test photos to choose the model would turn them into another validation set.
+
 Rules:
 - **Never tune on the test set.** Otherwise it stops being an unbiased estimate.
 - **Time-ordered data** (Chapter 5): split chronologically.
@@ -181,11 +183,7 @@ The most important hyperparameter.
 | **ReduceLROnPlateau** | Cut the rate when validation loss stalls |
 | **One-cycle** | Ramp up then down in one run; often very fast training |
 
-```python
-opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-2)
-sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=50)
-# call sched.step() once per epoch
-```
+To try cosine annealing, adapt the [complete training loop](#11-a-complete-training-loop-pytorch). Define `sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=50)`, change `range(200)` to `range(50)`, and replace `sched.step(val_loss)` with `sched.step()`. The learning rate reaches zero after the 50th scheduler step if early stopping does not end training first.
 
 ![Illustrative schedules compare step decay, cosine annealing, and linear warm-up followed by cosine decay. The vertical axis is normalized to each schedule's peak.](../../../Assets/Connectionist%20AI/Static/train-lr-schedules.svg)
 
@@ -262,10 +260,7 @@ Remember: Batch Norm behaves differently in `train()` and `eval()` mode.
 ![Identical incoming weights can preserve identical behavior when updates are the same.](../../../Assets/Connectionist%20AI/Static/initialisation-symmetry.svg)
 
 ### 9.4 Gradient Clipping
-Cap the gradient norm (e.g. 1.0) to stop exploding gradients:
-```python
-torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
-```
+To limit the gradient norm to 1.0, call `torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)` after `loss.backward()` and before `opt.step()`. The [complete training loop](#11-a-complete-training-loop-pytorch) shows the call in context.
 
 ![Norm clipping scales a gradient vector while keeping its direction.](../../../Assets/Connectionist%20AI/Static/gradient-clipping.svg)
 
@@ -447,10 +442,7 @@ You have now covered the connectionist AI journey: what it is (Ch 1), how networ
 Practising on real data is the fastest way to make these ideas stick.
 
 # Reference
-00, C., & Snyder, R. M. (n.d.).  
-1996 ASCUE Proceedings Neural Networks for the Beginner.
-
-98352720375fb469dd015e007e1aef55. (n.d.).
+Snyder, R. M. (1996). [Neural Networks for the Beginner](https://files.eric.ed.gov/fulltext/ED405832.pdf). ASCUE Summer Conference Proceedings.
 
 Adhikari, R., & Agrawal, R. K. (n.d.). An Introductory Study on Time Series Modeling and Forecasting.
 
@@ -480,13 +472,12 @@ https://doi.org/10.1016/j.scico.2003.09.001
 
 Design of an AI-Based Multi-Sensor Self-Diagnostic Chip for Industrial Sensor Health Monitoring. (n.d.).
 
-Eddy, S. R. (n.d.). PRIMER What is (dynamic programming?
+Eddy, S. R. (2004). [What is dynamic programming?](https://doi.org/10.1038/nbt0704-909) Nature Biotechnology, 22, 909–910.
 
 Elsayed, S. M., Sarker, R. A., & Essam, D. L. (2014). A new genetic algorithm for solving optimization problems. Engineering Applications of Artificial Intelligence, 27, 57–69.  
 https://doi.org/10.1016/j.engappai.2013.09.013
 
-Everitt, T., & Hutter, M. (2015). Analytical Results on the BFS vs. DFS Algorithm Selection Problem. Part II: Graph Search *.  
-http://link.springer.com
+Everitt, T., & Hutter, M. (2015). [Analytical Results on the BFS vs. DFS Algorithm Selection Problem. Part II: Graph Search](https://www.tomeveritt.se/papers/AusAI-15-paper2.pdf). AI 2015: Advances in Artificial Intelligence, 166–178.
 
 Felzenszwalb, P. F., & Zabih, R. (2011). Dynamic programming and graph algorithms in computer vision. IEEE Transactions on Pattern Analysis and Machine Intelligence, 33(4), 721–740.  
 https://doi.org/10.1109/TPAMI.2010.135

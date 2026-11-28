@@ -2,7 +2,6 @@
 
 **Level:** Beginner | **Reading time:** ~25 minutes
 
-## Learning Objectives
 ## Contents
 
 - [Learning Objectives](#learning-objectives)
@@ -14,6 +13,8 @@
 - [Key Takeaways](#key-takeaways)
 - [Practice Questions](#practice-questions)
 - [Answer Key](#answer-key)
+
+## Learning Objectives
 
 - What recommender systems do and the data they use
 - Content-based, collaborative, matrix factorisation and neural approaches
